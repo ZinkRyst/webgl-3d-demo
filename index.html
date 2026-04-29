@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport"
+          content="width=device-width, user-scalable=no, initial-scale=1.0, maximum-scale=1.0, minimum-scale=1.0">
+    <meta http-equiv="X-UA-Compatible" content="ie=edge">
+    <title>WebGL Example - Fly Camera</title>
+    <style>
+        html, body {
+            margin: 0;
+            padding: 0;
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+            background: #000;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+            color: #fff;
+        }
+        #glcanvas {
+            display: block;
+            width: 100vw;
+            height: 100vh;
+            cursor: crosshair;
+        }
+        #overlay {
+            position: fixed;
+            top: 12px;
+            left: 12px;
+            padding: 10px 14px;
+            background: rgba(0, 0, 0, 0.55);
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            border-radius: 6px;
+            font-size: 13px;
+            line-height: 1.5;
+            pointer-events: none;
+            user-select: none;
+        }
+        #overlay b { color: #ffd86b; }
+        #hint {
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            padding: 18px 24px;
+            background: rgba(0, 0, 0, 0.7);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            border-radius: 8px;
+            font-size: 16px;
+            text-align: center;
+            cursor: pointer;
+        }
+        #hint.hidden { display: none; }
+    </style>
+</head>
+<body>
+    <canvas id="glcanvas"></canvas>
+    <div id="overlay">
+        <div><b>WASD</b> move &middot; <b>Space/Shift</b> up/down</div>
+        <div><b>Mouse</b> look (click canvas to lock) &middot; <b>Esc</b> release</div>
+        <div><b>Q/E</b> roll &middot; <b>+/-</b> speed</div>
+        <div style="margin-top:6px;opacity:0.85">
+            Lesson A: the city wraps &mdash; walk any direction forever.<br>
+            Lesson B: step through a glowing doorway in the park.
+        </div>
+    </div>
+    <div id="hint">Click to enter the scene</div>
+
+    <script type="module" src="webgl/main.js"></script>
+</body>
+</html>
